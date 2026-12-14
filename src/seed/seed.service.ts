@@ -15,7 +15,7 @@ export class SeedService {
     const seedUserData = {
       name: 'Seed',
       lastName: 'User',
-      email: 'visual-schedules-seed@picto-app.local',
+      email: 'admin@admin.com',
       password: null,
       avatar:
         'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80',

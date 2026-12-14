@@ -56,7 +56,7 @@ export class SeedResponseDto {
   @ApiProperty({ example: 'User' })
   lastName!: string;
 
-  @ApiProperty({ example: 'visual-schedules-seed@picto-app.local' })
+  @ApiProperty({ example: 'admin@admin.com' })
   email!: string;
 
   @ApiProperty({
