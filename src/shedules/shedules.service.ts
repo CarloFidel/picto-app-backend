@@ -100,7 +100,7 @@ export class ShedulesService {
 
     const { password, ...userData } = user;
 
-    return { schedule, userData };
+    return { schedule };
   }
 
   async update(id: string, updateSheduleDto: UpdateSheduleDto, user: User) {

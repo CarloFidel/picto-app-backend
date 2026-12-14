@@ -14,6 +14,7 @@ import { GetUser } from '../auth/decorators/get-user.decorator';
 import { User } from '../auth/entities/auth.entity';
 import { Auth } from '../auth/decorators/auth.decorator';
 import { SaveAllDto } from './dto/save-all-shedule.dto';
+<<<<<<< HEAD
 import {
   ApiBearerAuth,
   ApiOperation,
@@ -22,6 +23,11 @@ import {
   ApiTags,
 } from '@nestjs/swagger';
 import { scheduleResponseExamples } from './utility/schedule-response.examples';
+=======
+import { ApiOkResponse, ApiResponse } from '@nestjs/swagger';
+import { Shedule } from './entities/shedule.entity';
+import { SchedulesByUserResponseDto } from './dto/schedules-by-user-response.dto';
+>>>>>>> e80d03b (feat(seed): implement seed module with user and schedule creation functionality, including DTOs and controller)
 
 @ApiTags('schedules')
 @ApiBearerAuth()
@@ -87,6 +93,7 @@ export class ShedulesController {
     return this.shedulesService.findOneBy(term, user);
   }
 
+<<<<<<< HEAD
   @ApiOperation({
     summary: 'List schedules for the authenticated user',
     description:
@@ -105,6 +112,16 @@ export class ShedulesController {
     status: 500,
     description: 'Internal server error while retrieving user schedules',
   })
+=======
+  @ApiOkResponse({
+    description:
+      'Schedules and their visual items retrieved for the authenticated user. The response does not include userData.',
+    type: SchedulesByUserResponseDto,
+  })
+  @ApiResponse({ status: 401, description: 'Unauthorized: authentication required or invalid token'})
+  @ApiResponse({ status: 403, description: 'Forbidden: user not allowed to access these schedules'})
+  @ApiResponse({ status: 500, description: 'Internal server error while retrieving user schedules'})
+>>>>>>> e80d03b (feat(seed): implement seed module with user and schedule creation functionality, including DTOs and controller)
   @Get('find/ByUser')
   @Auth()
   findAllByUser(@GetUser() user: User) {

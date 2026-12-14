@@ -10,6 +10,7 @@ import { CloudinaryModule } from './cloudinary/cloudinary.module';
 import { IaModule } from './ia/ia.module';
 import { CalendarModule } from './calendar/calendar.module';
 import { ArticlesModule } from './articles/articles.module';
+import { SeedModule } from './seed/seed.module';
 
 @Module({
   imports: [
@@ -44,6 +45,8 @@ import { ArticlesModule } from './articles/articles.module';
     CalendarModule,
 
     ArticlesModule,
+
+    SeedModule,
   ],
 })
 export class AppModule {}
