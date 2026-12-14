@@ -72,13 +72,6 @@ export const scheduleResponseExamples = {
         ],
       },
     ],
-    userData: {
-      id: '3fa85f64-5717-4562-b3fc-2c963f66afa6',
-      name: 'John',
-      lastName: 'Doe',
-      email: 'john.doe@example.com',
-      roles: ['user'],
-    },
   },
 
   update: {

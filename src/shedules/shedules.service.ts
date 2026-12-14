@@ -98,8 +98,6 @@ export class ShedulesService {
       relations: { scheduleItems: { visualItem: true } },
     });
 
-    const { password, ...userData } = user;
-
     return { schedule };
   }
 
