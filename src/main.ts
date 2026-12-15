@@ -22,6 +22,7 @@ async function bootstrap() {
     )
     .setVersion('1.0')
     .addTag('auth', 'User registration, login, Google authentication, profile updates, and account deactivation')
+    .addTag('photos', 'Photo uploads, user avatars, and photo management')
     .addTag('pictograms')
     .addBearerAuth()
     .build();
