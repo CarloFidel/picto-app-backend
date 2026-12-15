@@ -6,6 +6,7 @@ import { User } from '../auth/entities/auth.entity';
 import { Shedule } from '../shedules/entities/shedule.entity';
 import { VisualItem } from '../visual_items/entities/visual_item.entity';
 import { ScheduleItem } from '../schedule_item/entities/schedule_item.entity';
+import { Photo } from '../photo/entities/photo.entity';
 
 @Injectable()
 export class SeedService {
@@ -76,6 +77,12 @@ export class SeedService {
       },
     ] as const;
 
+    const photoData = [
+      ['Manzana', 'photo-1546069901-ba9599a7e63c'],
+      ['Despertarse', 'photo-1500648767791-00dcc994a43e'],
+      ['Ropa', 'photo-1483985988355-763728e1935b'],
+    ] as const;
+
     return this.dataSource.transaction(async (manager) => {
       let user = await manager.findOne(User, {
         where: { email: seedUserData.email },
@@ -84,6 +91,24 @@ export class SeedService {
       if (!user) {
         user = manager.create(User, seedUserData);
         user = await manager.save(user);
+      }
+
+      const oldPhotos = await manager.find(Photo, {
+        where: { user: { id: user.id } },
+      });
+      if (oldPhotos.length > 0) {
+        await manager.remove(Photo, oldPhotos);
+      }
+
+      const photos: Array<{ id: string; url: string; word: string }> = [];
+      for (const [word, imageId] of photoData) {
+        const photo = manager.create(Photo, {
+          url: `https://images.unsplash.com/${imageId}?auto=format&fit=crop&w=800&q=80`,
+          word,
+          user,
+        });
+        await manager.save(photo);
+        photos.push({ id: photo.id, url: photo.url, word: photo.word });
       }
 
       const oldSchedules = await manager.find(Shedule, {
@@ -160,6 +185,7 @@ export class SeedService {
         email: user.email,
         avatar: user.avatar,
         roles: user.roles,
+        photos,
         shedule: schedules,
       };
     });

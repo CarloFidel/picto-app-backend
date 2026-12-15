@@ -10,11 +10,11 @@ export class SeedController {
   constructor(private readonly seedService: SeedService) {}
 
   @ApiOperation({
-    summary: 'Create or refresh the seed user and visual schedules',
+    summary: 'Create or refresh the seed user, photos, and visual schedules',
   })
   @ApiCreatedResponse({
     description:
-      'Seed user with five saved schedules, each containing five visual items.',
+      'Seed user with three photos and five saved schedules, each containing five visual items.',
     type: SeedResponseDto,
   })
   @Post()

@@ -46,6 +46,20 @@ export class SeedScheduleResponseDto {
   scheduleItems!: SeedScheduleItemResponseDto[];
 }
 
+export class SeedPhotoResponseDto {
+  @ApiProperty({ format: 'uuid' })
+  id!: string;
+
+  @ApiProperty({
+    example:
+      'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80',
+  })
+  url!: string;
+
+  @ApiProperty({ example: 'Manzana' })
+  word!: string;
+}
+
 export class SeedResponseDto {
   @ApiProperty({ format: 'uuid' })
   id!: string;
@@ -67,6 +81,13 @@ export class SeedResponseDto {
 
   @ApiProperty({ type: [String], example: ['user'] })
   roles!: string[];
+
+  @ApiProperty({
+    type: () => SeedPhotoResponseDto,
+    isArray: true,
+    description: 'Photos created for the seed user.',
+  })
+  photos!: SeedPhotoResponseDto[];
 
   @ApiProperty({
     type: () => SeedScheduleResponseDto,
